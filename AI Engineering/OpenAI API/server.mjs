@@ -12,7 +12,7 @@ const client = new OpenAI({
 
 app.use(express.json());
 
-app.use(express.static("public"));
+app.use(express.static("Public"));
 
 app.post("/ask-ai", async (req, res) => {
 

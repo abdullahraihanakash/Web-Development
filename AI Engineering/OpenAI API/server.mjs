@@ -14,19 +14,30 @@ app.use(express.json());
 
 app.use(express.static("public"));
 
-
 app.post("/ask-ai", async (req, res) => {
 
-    const question = req.body.question;
+    try {
+        const question = req.body.question;
 
-    console.log("User:", question);
+        console.log("User:", question);
 
-     res.json({
-        message: "Question received successfully!",
-        question: question
-    });
+        const response = await client.responses.create({
+            model: "gpt-4.1-mini",
+            input: question
+        });
+
+        const answer = response.output_text;
+        res.json({
+            answer: answer
+        });
+
+    } catch (error) {
+        console.error("Error:", error.message);
+        res.status(500).json({
+            error: "Something went wrong with the AI request."
+        });
+    }
 });
-
 
 app.listen(3000, () => {
     console.log("Server running at http://localhost:3000");
